@@ -89,7 +89,9 @@
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 900px) { .about-grid, .donate-inner { grid-template-columns: 1fr; gap: 50px; } .about-stats { grid-template-columns: repeat(2, max-content); justify-content: center; justify-items: center; }}
+        @media (max-width: 900px) { .values-grid { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 600px) {.about-stats { grid-template-columns: 1fr; stify-items: center;} .donate-form-box { padding: 36px 24px; }}
+        @media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } .donate-inner { grid-template-columns: minmax(0,1fr); } }
     
         /* ── MOBILE MENU FALLBACK ── */
         @media (max-width: 960px) {
@@ -315,7 +317,7 @@
                 <li><a href="prayer-times.html" >Prayer Times</a><div class="nav-drop"><a href="prayer-times.html#prayer"><i class="fas fa-clock"></i>Today's Prayer Times</a><a href="prayer-times.html#schedule"><i class="fas fa-calendar-alt"></i>Monthly Schedule</a><a href="prayer-times.html#jumuah"><i class="fas fa-mosque"></i>Jumu'ah Info</a></div></li>
                 <li><a href="programs.html" >Programs &amp; Services</a><div class="nav-drop"><a href="programs.html#counseling"><i class="fas fa-hands-praying"></i>Spiritual Counseling</a><a href="programs.html#foodbank"><i class="fas fa-hand-holding-heart"></i>Food Bank</a><a href="programs.html#dialogue"><i class="fas fa-comments"></i>Da'in &amp; Dialogue</a><a href="programs.html#nikah"><i class="fas fa-ring"></i>Marriage (Nikah)</a><a href="programs.html#funeral"><i class="fas fa-dove"></i>Funeral Support</a><a href="programs.html#workshops"><i class="fas fa-chalkboard-teacher"></i>Religious Workshops</a><a href="programs.html#hajj"><i class="fas fa-kaaba"></i>Hajj &amp; 'Umrah</a></div></li>
                 <li><a href="education.html" >Education</a><div class="nav-drop"><a href="education.html#adult-quran"><i class="fas fa-quran"></i>Adult Quran Class</a><a href="education.html#sisters-quran"><i class="fas fa-female"></i>Sisters' Quran Class</a><a href="education.html#arabic"><i class="fas fa-language"></i>Adult Arabic Class</a><a href="education.html#kids-quran"><i class="fas fa-child"></i>Kids Weekend Quran</a><a href="education.html#afterschool"><i class="fas fa-graduation-cap"></i>After School Study Club</a><a href="education.html#fajr-halaqa"><i class="fas fa-moon"></i>Fajr Halaqa</a><a href="education.html#tajweed"><i class="fas fa-book"></i>Adult Tajweed Literacy</a><a href="education.html#beginner-quran"><i class="fas fa-book-open"></i>Beginner Quran Class</a><a href="education.html#hifdh"><i class="fas fa-star"></i>Boys Hifdh Program</a><a href="education.html#hifdh-class"><i class="fas fa-star-half-alt"></i>Hifdh Class</a></div></li>
-                <li><a href="events.html" >Events</a><div class="nav-drop"><a href="events.html"><i class="fas fa-calendar-star"></i>Upcoming Events</a><a href="events.html#ramadan"><i class="fas fa-moon"></i>Ramadan Programs</a><a href="events.html#eid"><i class="fas fa-gift"></i>Eid Celebrations</a><a href="eid-registration.html"><i class="fas fa-star-and-crescent"></i>Eid Prayer Registration</a><a href="newsletter.html"><i class="fas fa-envelope"></i>Newsletter</a></div></li>
+                <li><a href="events.html" >Events</a><div class="nav-drop"><a href="events.html"><i class="fas fa-calendar-day"></i>Upcoming Events</a><a href="events.html#ramadan"><i class="fas fa-moon"></i>Ramadan Programs</a><a href="events.html#eid"><i class="fas fa-gift"></i>Eid Celebrations</a><a href="eid-registration.html"><i class="fas fa-star-and-crescent"></i>Eid Prayer Registration</a><a href="newsletter.html"><i class="fas fa-envelope"></i>Newsletter</a></div></li>
                 <li><a href="gallery.html" >Gallery</a></li>
                 <li><a href="contact.html" >Contact</a><div class="nav-drop"><a href="contact.html#form"><i class="fas fa-paper-plane"></i>Send a Message</a><a href="contact.html#location"><i class="fas fa-map-marker-alt"></i>Location &amp; Hours</a></div></li>
             </ul>
@@ -325,11 +327,6 @@
     </nav>
     
     <style>
-        /* EID strip responsive */
-        @media (max-width: 680px) {
-            #eidStrip span:nth-child(4) { display: none; }
-            #eidStrip span:nth-child(3) { display: none; }
-        }
         /* Mawaqit iframe responsive */
         .mawaqit-iframe-wrap iframe {
             height: 680px;
@@ -341,7 +338,6 @@
             .mawaqit-iframe-wrap iframe { height: 820px; }
         }
     </style>
-
 
     <!-- HERO -->
     <section class="hero">
@@ -512,12 +508,12 @@
 
                 <!-- Colonne droite : QR code -->
                 <div class="qr-col" style="text-align:center;padding-left:40px;border-left:1px solid rgba(201,168,76,0.25);flex-shrink:0;">
-                    <p style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:14px;">Quick Registration</p>
+                    <p style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(11,31,58,0.88);margin-bottom:14px;">Quick Registration</p>
                     <div style="display:inline-block;background:#fff;padding:12px;border-radius:8px;">
                         <img src="qr-register.jpeg" alt="QR Code Registration" style="width:130px;height:130px;display:block;">
                     </div>
-                    <p style="margin-top:12px;font-size:0.75rem;color:rgba(255,255,255,0.45);">
-                        <i class="fas fa-mobile-alt" style="color:var(--gold);margin-right:6px;"></i>Scan to register
+                    <p style="margin-top:12px;font-size:0.75rem;color:rgba(11,31,58,0.88);">
+                        <i class="fas fa-mobile-alt" style="color:var(--navy);margin-right:6px;"></i>Scan to register
                     </p>
                 </div>
 
@@ -542,7 +538,9 @@
                 <div class="contact-li"><i class="fas fa-envelope"></i><span><a href="mailto:contact@rahmaonline.org">contact@rahmaonline.org</a></span></div>
             </div>
         </div>
-                                        <span>Powered by Devodez Solutions</span>
+            <div class="footer-bottom">
+                <span>Copyright &copy; 2026 Rahma Islamic Centre. All rights reserved.</span>
+                <span>Powered by Devodez Solutions</span>
             </div>
         </div>
     </footer>

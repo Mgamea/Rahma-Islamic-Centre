@@ -12,10 +12,11 @@
   --gold:        #C9A84C;
   --gold-light:  #e0c97a;
   --gold-pale:   #f5e9c4;
+  --gold-dark:   #80621a;  /* petits textes dorés sur fond clair */
   --cream:       #FAF6EE;
   --white:       #FFFFFF;
   --text:        #1a2d45;
-  --muted:       #6b7f95;
+  --muted:       #52667c;
   --border:      rgba(201,168,76,0.25);
 }
 
@@ -255,11 +256,14 @@ section { padding: 80px 24px; }
   .prayer-card-item:nth-child(6) { border-right: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 960px) {
+/* Le menu complet a besoin de 1240px : en dessous, menu mobile */
+@media (max-width: 1240px) {
   .nav-links { display: none !important; }
   .nav-donate { display: none !important; }
   .hamburger { display: flex !important; }
   .navbar { padding: 0 20px; }
+}
+@media (max-width: 960px) {
   .prayer-top { flex-direction: column; align-items: flex-start; }
   .services-grid { grid-template-columns: 1fr 1fr; }
   .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
@@ -409,3 +413,37 @@ img { max-width: 100%; height: auto; }
 /* ===== /FIX OVERFLOW MOBILE ===== */
 
 [id] { scroll-margin-top: 90px; }
+
+
+/* ===== RÉVISION VISUELLE — décembre 2026 ===== */
+
+/* Lisibilité : petits textes dorés sur fond clair */
+.section-label, .service-num, .service-arrow, .contact-detail h3,
+.archive-date, .archive-arrow { color: var(--gold-dark); }
+.hero .section-label, .mission-section .section-label, .today-widget .section-label, .prayer-section .section-label,
+.gallery-section .section-label, .footer .section-label { color: var(--gold); }
+
+/* Lisibilité : textes du pied de page */
+.footer-brand p, .footer-col ul li a, .footer-col .contact-li,
+.footer-col .contact-li a, .footer-social a { color: rgba(255,255,255,0.75); }
+.footer-bottom { color: rgba(255,255,255,0.6); }
+
+/* Motif islamique des en-têtes bleus (fixe) */
+.page-header-pattern {
+  inset: 0; border: none; animation: none; opacity: 0.14;
+  background: url('pattern-gold.png') center / 400px auto repeat;
+}
+
+/* Bandeau newsletter : le bouton se distingue du champ */
+.newsletter-text p { color: rgba(11,31,58,0.88); }
+.newsletter-input::placeholder { color: rgba(255,255,255,0.65); }
+.newsletter-btn { background: var(--white); color: var(--navy); }
+.newsletter-btn:hover { background: var(--gold-pale); }
+.newsletter-input { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Champs de montant : ne débordent plus sur mobile */
+.donate-input, .custom-input { min-width: 0; }
