@@ -13,10 +13,6 @@
     <!-- QR Code library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-
     <style>
     /* ═══ DROPDOWN NAV ═══ */
     .nav-links li { position: relative; }
@@ -547,13 +543,6 @@ const SESSION_INFO  = {
 
 let lastRecord = null;
 
-
-// ✅ INITIALISATION EMAILJS
-(function(){
-    emailjs.init("ZUKMqOJ3Fde2e6yn5");
-})();
-
-
 /* ── LocalStorage helpers ───────────────────────────── */
 function loadRegs() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
@@ -580,16 +569,6 @@ function updateUI(regs) {
     updateSession(1, s1);
     updateSession(2, s2);
 }
-
-
-
-
-
-(function(){
-    emailjs.init("TON_PUBLIC_KEY");
-})();
-
-
 
 
 
@@ -838,48 +817,16 @@ lastRecord = record;
     }).catch(() => {});
 
     // Show success after brief animation
-setTimeout(function() {
-    populateTicket(record);
-
-    document.getElementById('successOverlay').classList.add('show');
-    document.getElementById('successOverlay').scrollTop = 0;
-
-    btn.classList.remove('loading');
-    updateUI(loadRegs());
-
-    if (record.donation && record.donation > 0) {
-        document.getElementById('ziffyPayBtn').style.display = "inline-flex";
-    }
-
-    // ✅ ENVOI EMAIL (APRÈS création QR)
-    setTimeout(() => {
-        const canvas = document.querySelector('#qrcode canvas');
-
-        if (canvas) {
-            const qrImage = canvas.toDataURL("image/png");
-
-            emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
-                name: record.firstName + " " + record.lastName,
-                email: record.email,
-                qr_code: qrImage
-            });
+    setTimeout(function() {
+        populateTicket(record);
+        document.getElementById('successOverlay').classList.add('show');
+        document.getElementById('successOverlay').scrollTop = 0;
+        btn.classList.remove('loading');
+        updateUI(loadRegs());
+        if (record.donation && record.donation > 0) {
+            document.getElementById('ziffyPayBtn').style.display = "inline-flex";
         }
-    }, 500);
-
-}, 900);
-
-        const canvas = document.querySelector('#qrcode canvas');
-
-        if (canvas) {
-            const qrImage = canvas.toDataURL("image/png");
-
-            emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
-                name: record.firstName + " " + record.lastName,
-                email: record.email,
-                qr_code: qrImage
-     });
-}
-
+    }, 900);
 });
 
 /* ── Reset form ─────────────────────────────────────── */
